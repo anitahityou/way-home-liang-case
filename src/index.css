@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primitive palette */
+    --paper-warm: oklch(96.2% 0.018 83);
+    --paper-raised: oklch(98% 0.008 83);
+    --ink-strong: oklch(17% 0.008 60);
+    --ink-muted: oklch(45% 0.008 60);
+    --ink-faint: oklch(62% 0.01 60);
+    --line-soft: oklch(82% 0.016 75);
+    --accent-earth: oklch(61% 0.17 43);
+    --accent-ink: oklch(45% 0.13 43);
+
+    /* Semantic palette */
+    --background: var(--paper-warm);
+    --foreground: var(--ink-strong);
+    --card: var(--paper-raised);
+    --card-foreground: var(--ink-strong);
+    --popover: var(--paper-raised);
+    --popover-foreground: var(--ink-strong);
+    --primary: var(--ink-strong);
+    --primary-foreground: var(--paper-warm);
+    --secondary: var(--paper-raised);
+    --secondary-foreground: var(--ink-strong);
+    --muted: var(--paper-raised);
+    --muted-foreground: var(--ink-muted);
+    --accent: var(--accent-earth);
+    --accent-foreground: var(--ink-strong);
+    --destructive: oklch(48% 0.17 28);
+    --destructive-foreground: var(--paper-raised);
+    --border: var(--line-soft);
+    --input: var(--line-soft);
+    --ring: var(--accent-earth);
+    --radius: 0.125rem;
+    --sidebar-background: var(--paper-warm);
+    --sidebar-foreground: var(--ink-muted);
+    --sidebar-primary: var(--ink-strong);
+    --sidebar-primary-foreground: var(--paper-warm);
+    --sidebar-accent: var(--paper-raised);
+    --sidebar-accent-foreground: var(--ink-strong);
+    --sidebar-border: var(--line-soft);
+    --sidebar-ring: var(--accent-earth);
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--paper-warm);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100dvh;
+    font-family: "Helvetica Neue", Arial, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--accent-earth) 38%, var(--paper-warm));
+    color: var(--ink-strong);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-earth);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
